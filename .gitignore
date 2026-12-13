@@ -1,0 +1,31 @@
+# Node.js
+node_modules/
+**/node_modules/
+build/
+dist/
+coverage/
+
+# Python
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local configuration and secrets
+.env*
+!.env.example
+
+# Personal submission reports and generated handoff notes
+/ass 3.pdf
+/ASSIGNMENT_3_ACADEMIC_REPORT.docx
+/ASSIGNMENT_3_ACADEMIC_REPORT_UPDATED.docx
+/ASSIGNMENT_3_ACADEMIC_REPORT.md
+/public/assets/aistudio/assignment_3_developer_handoff_runbook_d87504f5.md
+
+# Operating-system files and logs
+.DS_Store
+Thumbs.db
+*.log

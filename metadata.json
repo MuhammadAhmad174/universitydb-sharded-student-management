@@ -1,0 +1,6 @@
+{
+  "name": "UniversityDB — Sharded Student Management",
+  "description": "Full-stack Student Management System backed by a self-managed MongoDB sharded cluster (cfgRS, shard1RS, shard2RS, mongos) with REST CRUD API, cluster topology inspector, and Windows local setup runbook.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
