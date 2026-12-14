@@ -18,7 +18,33 @@ import type {
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 const FORCE_SANDBOX = import.meta.env.VITE_PREVIEW_SANDBOX === 'true';
 
-let browserSandboxActive = FORCE_SANDBOX;
+function shouldDefaultToBrowserSandbox(): boolean {
+  if (FORCE_SANDBOX) {
+    return true;
+  }
+  if (typeof window === 'undefined') {
+    return false;
+  }
+  const host = window.location.hostname;
+  const isLocalHost = host === 'localhost' || host === '127.0.0.1' || host === '::1';
+  if (isLocalHost) {
+    return false;
+  }
+  // On cloud static hosts (Vercel, GitHub Pages, etc.), there is no local FastAPI/mongos.
+  // Use browser Preview Sandbox unless VITE_API_BASE_URL points to a separate remote backend.
+  if (!API_BASE) {
+    return true;
+  }
+  if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(API_BASE)) {
+    return true;
+  }
+  if (API_BASE === window.location.origin) {
+    return true;
+  }
+  return false;
+}
+
+let browserSandboxActive = shouldDefaultToBrowserSandbox();
 
 function runSandbox<T>(fn: () => T): Promise<T> {
   try {
